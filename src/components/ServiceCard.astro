@@ -1,11 +1,11 @@
 ---
 import type { Service } from '../data/services';
 import WaButton from './WaButton.astro';
-import { productImage, scene } from '../lib/images';
+import { productImage, scene, servicePhoto } from '../lib/images';
 import { u } from '../lib/url';
 interface Props { s: Service; wide?: boolean; place?: string; placeSlug?: string }
 const { s, wide, place, placeSlug } = Astro.props;
-const img = (s.product && productImage(s.product)) || scene(placeSlug ?? s.cover, s.slug, s.name);
+const img = (s.product && productImage(s.product)) || servicePhoto(s.slug) || scene(placeSlug ?? s.cover, s.slug, s.name);
 const href = placeSlug ? `/bolgeler/${placeSlug}/${s.slug}/` : `/hizmetler/${s.slug}/`;
 const small = img.srcset ? img.src.replace('.webp', '-800.webp') : img.src;
 ---

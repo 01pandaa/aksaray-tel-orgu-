@@ -14,11 +14,11 @@ import { projects } from '../data/projects';
 import { posts } from '../data/posts';
 import { keywords } from '../data/keywords';
 import { serviceBySlug } from '../data/services';
-import { scene } from '../lib/images';
+import { photo, scene } from '../lib/images';
 import { faqPage } from '../lib/schema';
 import { site } from '../config/site';
 import { u } from '../lib/url';
-const hero = { src: '/images/kapak.webp', srcset: '/images/sahneler/merkez-jiletli-tel-800.webp 800w, /images/sahneler/merkez-jiletli-tel.webp 1600w, /images/kapak.webp 2400w', alt: 'Hasan Dağı önünde Aksaray tel örgü ve jiletli tel hattı, temsili çizim', illustration: true };
+const hero = photo('yol', 'Aksaray tel örgü');
 const faq = [
   { q: 'Aksaray’da tel örgü metre fiyatı ne kadar?', a: 'Fiyat; tel kalınlığı, yükseklik, direk tipi, zemin ve toplam uzunluğa göre değişir. Sabit bir rakam yazmak yanıltıcı olur. Ölçünüzü WhatsApp’tan gönderin, size özel fiyatı yazalım.' },
   { q: 'Keşif için ücret alıyor musunuz?', a: 'Hayır, Aksaray ve ilçelerinde keşif ücretsizdir.' },
@@ -26,7 +26,7 @@ const faq = [
   { q: 'Yalnızca malzeme satın alabilir miyim?', a: 'Evet. Tel, direk ve panelleri montajsız da alabilirsiniz. Miktarı ve teslim yerini yazmanız yeterli.' },
 ];
 ---
-<Base title="Aksaray Tel Örgü ve Tel Çit Montajı | Aksaray Tel Çit" description="Aksaray tel örgü, panel çit, jiletli tel ve dikenli tel montajı. 20+ yıl deneyim, 500+ proje, ücretsiz keşif. Ölçünüzü WhatsApp’tan gönderin, fiyat alın." path="/" schema={[faqPage(faq)]}>
+<Base title="Aksaray Tel Örgü ve Tel Çit Montajı | Aksaray Tel Çit" description="Aksaray tel örgü, panel çit, jiletli tel ve dikenli tel montajı. 20+ yıl deneyim, 500+ proje, ücretsiz keşif. Ölçünüzü WhatsApp’tan gönderin, fiyat alın." path="/" image={hero.src} schema={[faqPage(faq)]}>
   <Hero home title="Aksaray tel örgü ve tel çit montajı" text="Tarla, fabrika, okul ve ev çevresi için direğinden kapısına kadar kuruyoruz. Ölçüyü WhatsApp’tan yazın, fiyatı alın." img={hero} />
   <section class="bolum"><div class="kap">
     <div class="bas"><h2>Neyi çevirmek istiyorsunuz?</h2><p>Her ürünün altındaki butonla o ürüne ait hazır mesaj açılır, ölçüyü doldurup gönderirsiniz.</p></div>

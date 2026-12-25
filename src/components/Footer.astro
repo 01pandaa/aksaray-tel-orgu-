@@ -3,10 +3,10 @@ import { site, tel, wa, mapsLink } from '../config/site';
 import { services } from '../data/services';
 import { districts } from '../data/districts';
 import { keywords } from '../data/keywords';
-import { scene } from '../lib/images';
+import { photo } from '../lib/images';
 import { u } from '../lib/url';
 const socials = Object.entries(site.social).filter(([, v]) => v);
-const img = scene('merkez', 'jiletli-tel', 'Jiletli tel');
+const img = photo('yol');
 const pages = [['Ana Sayfa', '/'], ['Tüm Hizmetler', '/hizmetler/'], ['Tüm Bölgeler', '/bolgeler/'], ['Referanslar', '/referanslar/'], ['Blog', '/blog/'], ['Hakkımızda', '/hakkimizda/'], ['İletişim', '/iletisim/']] as const;
 ---
 <footer class="alt">

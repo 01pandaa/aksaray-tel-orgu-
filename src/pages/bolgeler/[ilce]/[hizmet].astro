@@ -9,7 +9,7 @@ import MapCard from '../../../components/MapCard.astro';
 import WaButton from '../../../components/WaButton.astro';
 import { services, serviceBySlug, type Service } from '../../../data/services';
 import { districts, pairLabel, districtBySlug, type District } from '../../../data/districts';
-import { productImage, scene, realPhotos } from '../../../lib/images';
+import { productImage, scene, realPhotos, servicePhoto } from '../../../lib/images';
 import { crumbs, faqPage, service } from '../../../lib/schema';
 import { u } from '../../../lib/url';
 export const getStaticPaths = () => districts.flatMap((d) => services.map((s) => ({ params: { ilce: d.slug, hizmet: s.slug }, props: { d, s } })));
@@ -20,13 +20,14 @@ const same = d.slug === 'osb' && s.slug === 'osb-guvenlik-citi';
 const heading = same ? 'Aksaray OSB Güvenlik Çiti' : `${d.name} ${s.name}`;
 const note = d.notes[s.slug];
 if (!note) throw new Error(`Eksik metin: ${d.slug}/${s.slug}`);
-const img = scene(d.slug, s.slug, s.name);
+const local = scene(d.slug, s.slug, s.name);
+const img = servicePhoto(s.slug, heading, true) ?? local;
 const product = s.product ? productImage(s.product) : null;
 const di = districts.indexOf(d), si = services.indexOf(s);
 // SSS: hizmetin iki sorusu + ilçenin bir sorusu, sayfaya göre değişir
 const faq = [s.faq[di % 3], s.faq[(di + 1) % 3], d.faq[si % 3]];
 const others = s.related.filter((r) => r !== s.slug).map(serviceBySlug);
-const gallery = [...realPhotos(`${d.slug}-${s.slug}`, heading), ...others.map((o) => scene(d.slug, o.slug, o.name))];
+const gallery = [...realPhotos(`${d.slug}-${s.slug}`, heading), ...(img === local ? [] : [local]), ...others.map((o) => scene(d.slug, o.slug, o.name))].slice(0, 6);
 const low = (n: string) => n.toLocaleLowerCase('tr').replace('osb', 'OSB').replace('3d', '3D');
 const first = note.split('. ')[0] + '.';
 ---

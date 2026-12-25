@@ -58,3 +58,25 @@ export function realPhotos(folder: string, context: string): Img[] {
       alt: `${context}: ${f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')}`,
     }));
 }
+
+/** Gerçekçi ama temsili kapak görselleri (public/images/foto/). Referans işi olarak gösterilmez. */
+const photos = {
+  yol: ['beton-direkli-tel-orgu', 'Yol kenarında beton direkli tel örgü ve üstünde iki sıra dikenli tel'],
+  spor: ['spor-sahasi-tel-orgu', 'Tenis kortu çevresinde yeşil kaplı tel örgü ve boru direkler'],
+  bahce: ['bahce-cim-cit', 'Villa bahçesinde tel çit üzerine kaplanmış yeşil çim çit'],
+  kapi: ['panel-cit-bahce-kapisi', 'Çakıllı girişte yeşil 3D panel çit bahçe kapısı ve yaya kapısı'],
+} as const;
+export type PhotoKey = keyof typeof photos;
+export function photo(key: PhotoKey, context = ''): Img {
+  const [file, text] = photos[key];
+  const f = `/images/foto/${file}`;
+  return { src: safe(`${f}.webp`), srcset: exists(`${f}-800.webp`) ? `${f}-800.webp 800w, ${f}.webp 1672w` : undefined, alt: `${context ? context + ': ' : ''}${text}, temsili görsel`, illustration: true };
+}
+const servicePhotos: Record<string, PhotoKey> = {
+  'kafes-tel': 'spor', 'beton-direk': 'yol', 'dikenli-tel': 'yol', 'tarim-arazisi-cevreleme': 'yol', 'panel-cit': 'kapi', 'cim-cit': 'bahce',
+};
+/** Hizmetin gerçekçi kapağı; henüz yoksa null döner ve çizim sahne kullanılır. */
+export const servicePhoto = (slug: string, context = '', district = false): Img | null => {
+  const key = district && slug === 'kafes-tel' ? 'yol' : servicePhotos[slug];
+  return key ? photo(key, context) : null;
+};

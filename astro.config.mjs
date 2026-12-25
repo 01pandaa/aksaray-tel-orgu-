@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 // BASE_PATH : GitHub Pages proje adresinde "/aksaray-tel-orgu-", özel alan adında boş.
 //             İş akışı bu değeri kendisi doldurur.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://aksaraytelorgu.com',
+  site: process.env.SITE_URL || 'https://www.telorguaksaray.com',
   base: process.env.BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'always',

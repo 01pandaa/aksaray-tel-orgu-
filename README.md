@@ -6,9 +6,9 @@ Astro ve TypeScript ile hazırlanmış statik site. 122 sayfa: hizmetler, ilçel
 
 1. GitHub'da **Settings > Pages > Source** alanında **GitHub Actions** seçin.
 2. **Actions > Derle ve GitHub Pages'te yayınla > Run workflow** ile çalıştırın. Sonraki her `main` gönderiminde kendiliğinden yayınlanır.
-3. Kendi alan adınız için **Settings > Pages > Custom domain** alanına `aksaraytelorgu.com` yazın, alan adı panelinde DNS kayıtlarını GitHub Pages'e yönlendirin, ardından iş akışını yeniden çalıştırın.
+3. Site `www.telorguaksaray.com` adresine bağlıdır (Settings > Pages > Custom domain).
 
-`canonical` ve `sitemap.xml` her zaman `https://aksaraytelorgu.com` adresini gösterir. Başka alan adı kullanacaksanız `astro.config.mjs` içindeki `site` değerini ve `src/config/site.ts` içindeki `gtmHost` değerini değiştirin.
+`canonical` ve `sitemap.xml` her zaman `https://www.telorguaksaray.com` adresini gösterir. Başka alan adı kullanacaksanız `astro.config.mjs` içindeki `site` değerini ve `src/config/site.ts` içindeki `gtmHost` değerini değiştirin.
 
 ## Renk paletini değiştirme
 
@@ -28,7 +28,7 @@ Bakır turuncu denemek için: `--vurgu: #d9742b; --vurgu-koyu: #bd5f1d;`
 - **Gerçek uygulama fotoğrafı ekleme:** `public/images/uygulamalar/<klasör>/` içine atın. `jiletli-tel/`, `eskil/` veya `eskil-jiletli-tel/` gibi klasörler ilgili sayfanın galerisinde en başa otomatik eklenir. Dosya adı alt metin olur, açıklayıcı ad verin. Klasör listesi: `public/images/uygulamalar/OKUBENI.txt`
 - **Ürün görseli değiştirme:** `public/images/urunler/` içindeki dosyayı aynı adla değiştirin. Alt metinleri `src/data/image-manifest.json` içindedir.
 - **Ürün görsellerinin orijinallerini eski siteden çekme:** **Actions > Eski siteden ürün görsellerini indir**. Bunu alan adını bu siteye taşımadan **önce** yapın. Bilgisayarda: `npm run images`
-- **Ana kapak:** `public/images/kapak.webp` (2400x1200). Mobilde `sahneler/merkez-jiletli-tel*.webp` kullanılır. Gerçek fotoğrafa geçince `src/pages/index.astro` içindeki `hero` satırında `srcset` alanını silin ve `illustration: false` yapın.
+- **Gerçekçi kapaklar:** `public/images/foto/`. Her görselin `-800.webp` mobil kopyası vardır. Hangi hizmette hangisinin çıkacağı ve alt metinler `src/lib/images.ts` içindeki `photos` ve `servicePhotos` listelerindedir. Gerçek iş fotoğrafı koyarsanız "Temsili görsel" etiketini kaldırmak için `illustration: false` yapın.
 - **Temsili çizimler:** `public/images/sahneler/`. `scripts/render_scenes.py` ile üretilir, sayfada "Temsili görsel" olarak etiketlenir.
 
 Eksik dosya kırık görsel olarak görünmez, yerine `yedek.svg` gelir ve derleme uyarı verir.

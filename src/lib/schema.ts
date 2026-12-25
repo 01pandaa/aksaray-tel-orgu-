@@ -5,7 +5,7 @@ import { abs } from './url';
 export const businessId = abs('/') + '#isletme';
 export const business = () => ({
   '@type': 'LocalBusiness', '@id': businessId, name: site.name, alternateName: site.altName, url: abs('/'),
-  image: abs('/images/kapak.webp'), logo: abs('/favicon.svg'), telephone: site.phoneIntl, email: site.email,
+  image: abs('/images/foto/beton-direkli-tel-orgu.webp'), logo: abs('/favicon.svg'), telephone: site.phoneIntl, email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: site.address.street, postalCode: site.address.postalCode, addressLocality: site.address.city, addressRegion: 'Aksaray', addressCountry: 'TR' },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng }, hasMap: mapsLink,
   areaServed: districts.map((d) => ({ '@type': 'AdministrativeArea', name: d.slug === 'merkez' || d.slug === 'osb' ? d.name : `${d.name}, Aksaray` })),

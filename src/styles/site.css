@@ -159,7 +159,7 @@ a{color:var(--baglanti)}
   .menu summary{padding:0 .7rem}
   .kapak::before{background:linear-gradient(0deg,rgb(27 35 42) 0%,rgb(27 35 42) 40%,rgb(27 35 42/.72) 62%,rgb(27 35 42/.05) 88%)}
   .kapak.ana{min-height:calc(100svh - 130px)}.kapak.ic{min-height:520px}
-  .kapak>img{object-position:72% 0;height:62%}
+  .kapak>img{object-position:78% 0;height:62%}
   .kapak p{font-size:1.1rem}
   .kapak .temsili{top:.75rem;bottom:auto}
   .kapak .btnler .btn{flex:1 1 100%}

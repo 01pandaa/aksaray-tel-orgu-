@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Gallery from '../components/Gallery.astro';
 import MapCard from '../components/MapCard.astro';
-import { scene, realPhotos } from '../lib/images';
+import { photo, scene, realPhotos } from '../lib/images';
 import { crumbs } from '../lib/schema';
 import { site } from '../config/site';
 const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Hakkımızda', path: '/hakkimizda/' }];
-const img = scene('merkez', 'demir-direk', 'Demir direk');
+const img = photo('yol', 'Aksaray Tel Çit');
 ---
 <Base title="Hakkımızda" description="Aksaray Tel Çit: 20+ yıl deneyim, 500+ tamamlanan proje. Tarla, OSB, okul ve villa çevresi için tel örgü ve çit montajı." path="/hakkimizda/" image={img.src} schema={[crumbs(c)]}>
   <Hero title="20 yılı aşkın süredir Aksaray’da çit kuruyoruz" text="Tarladan organize sanayiye, okul bahçesinden villaya kadar." img={img} crumbs={c} />
@@ -21,6 +21,6 @@ const img = scene('merkez', 'demir-direk', 'Demir direk');
     </div>
     <dl class="sayilar">{site.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
   </div></section>
-  <Gallery title="Çalıştığımız alanlar" images={[...realPhotos('hakkimizda', 'Aksaray Tel Çit'), scene('osb', 'osb-guvenlik-citi', 'OSB güvenlik çiti'), scene('ortakoy', 'tarim-arazisi-cevreleme', 'Tarım arazisi çevreleme'), scene('villa', 'cim-cit', 'Çim çit')]} />
+  <Gallery title="Çalıştığımız alanlar" images={[...realPhotos('hakkimizda', 'Aksaray Tel Çit'), scene('osb', 'osb-guvenlik-citi', 'OSB güvenlik çiti'), scene('ortakoy', 'tarim-arazisi-cevreleme', 'Tarım arazisi çevreleme'), photo('bahce')]} />
   <MapCard />
 </Base>

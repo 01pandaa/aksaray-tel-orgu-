@@ -10,7 +10,7 @@ import { site, tel, waMeasure } from '../config/site';
 import { abs, u, json } from '../lib/url';
 import { business } from '../lib/schema';
 interface Props { title: string; description: string; path: string; image?: string; schema?: object[]; noindex?: boolean; type?: string; service?: string; place?: string }
-const { title, description, path, image = '/images/kapak.webp', schema = [], noindex, type = 'website', service, place } = Astro.props;
+const { title, description, path, image = '/images/foto/beton-direkli-tel-orgu.webp', schema = [], noindex, type = 'website', service, place } = Astro.props;
 const full = title.includes(site.name) || title.length > 48 ? title : `${title} | ${site.name}`;
 const graph = { '@context': 'https://schema.org', '@graph': [business(), ...schema] };
 ---

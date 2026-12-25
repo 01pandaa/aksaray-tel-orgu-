@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import MapCard from '../components/MapCard.astro';
 import QuoteForm from '../components/QuoteForm.astro';
-import { scene } from '../lib/images';
+import { photo } from '../lib/images';
 import { crumbs } from '../lib/schema';
 const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'İletişim', path: '/iletisim/' }];
-const img = scene('merkez', 'panel-cit', '3D panel çit');
+const img = photo('kapi', 'Aksaray Tel Çit iletişim');
 ---
 <Base title="İletişim ve Ücretsiz Keşif" description="Aksaray Tel Çit: 0537 302 39 26. Bahçesaray Mah. 8627. Sk. No:3/E/1, Aksaray. WhatsApp’tan ölçü gönderin, ücretsiz keşif isteyin." path="/iletisim/" image={img.src} schema={[crumbs(c)]}>
   <Hero title="Arayın, yazın ya da uğrayın" text="0537 302 39 26 numarasından arayabilir, WhatsApp’tan 7/24 mesaj bırakabilirsiniz." img={img} crumbs={c} />
