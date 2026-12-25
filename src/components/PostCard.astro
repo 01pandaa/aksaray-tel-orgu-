@@ -1,9 +1,9 @@
 ---
 import type { Post } from '../data/posts';
 import { serviceBySlug } from '../data/services';
-import { scene } from '../lib/images';
+import { scene, servicePhoto } from '../lib/images';
 import { u } from '../lib/url';
 const { p } = Astro.props as { p: Post };
-const img = scene(p.scene, p.service, serviceBySlug(p.service).name);
+const img = servicePhoto(p.service) ?? scene(p.scene, p.service, serviceBySlug(p.service).name);
 ---
 <article class="yazi"><a href={u(`/blog/${p.slug}/`)}><img src={u(img.src.replace('.webp', '-800.webp'))} alt={img.alt} width="800" height="500" loading="lazy" /><h3>{p.title}</h3></a><p>{p.summary}</p></article>

@@ -65,15 +65,20 @@ const photos = {
   spor: ['spor-sahasi-tel-orgu', 'Tenis kortu çevresinde yeşil kaplı tel örgü ve boru direkler'],
   bahce: ['bahce-cim-cit', 'Villa bahçesinde tel çit üzerine kaplanmış yeşil çim çit'],
   kapi: ['panel-cit-bahce-kapisi', 'Çakıllı girişte yeşil 3D panel çit bahçe kapısı ve yaya kapısı'],
+  jiletli: ['jiletli-tel-duvar', 'Beton çevre duvarı üstünde Y konsollu jiletli tel helezonu'],
+  panjur: ['panjur-cit-villa', 'Taş kaplı evin önünde antrasit panjur çit ve araç kapısı'],
+  demir: ['demir-direk-galvaniz', 'Bozkır arazide betonlanmış galvanizli demir direkler ve gergi telleri'],
+  osb: ['osb-guvenlik-citi-fabrika', 'Fabrika çevresinde antrasit panel çit ve üstünde konsollu helezon güvenlik teli'],
 } as const;
 export type PhotoKey = keyof typeof photos;
 export function photo(key: PhotoKey, context = ''): Img {
   const [file, text] = photos[key];
   const f = `/images/foto/${file}`;
-  return { src: safe(`${f}.webp`), srcset: exists(`${f}-800.webp`) ? `${f}-800.webp 800w, ${f}.webp 1672w` : undefined, alt: `${context ? context + ': ' : ''}${text}, temsili görsel`, illustration: true };
+  return { src: safe(`${f}.webp`), srcset: exists(`${f}-800.webp`) ? `${f}-800.webp 800w, ${f}.webp 1600w` : undefined, alt: `${context ? context + ': ' : ''}${text}, temsili görsel`, illustration: true };
 }
 const servicePhotos: Record<string, PhotoKey> = {
   'kafes-tel': 'spor', 'beton-direk': 'yol', 'dikenli-tel': 'yol', 'tarim-arazisi-cevreleme': 'yol', 'panel-cit': 'kapi', 'cim-cit': 'bahce',
+  'jiletli-tel': 'jiletli', 'panjur-cit': 'panjur', 'demir-direk': 'demir', 'osb-guvenlik-citi': 'osb',
 };
 /** Hizmetin gerçekçi kapağı; henüz yoksa null döner ve çizim sahne kullanılır. */
 export const servicePhoto = (slug: string, context = '', district = false): Img | null => {
