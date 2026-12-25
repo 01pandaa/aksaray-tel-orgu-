@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
     { path: '/', image: '/images/foto/beton-direkli-tel-orgu.webp' }, { path: '/hizmetler/' }, { path: '/bolgeler/' }, { path: '/referanslar/' }, { path: '/blog/' }, { path: '/hakkimizda/' }, { path: '/iletisim/' },
     ...services.map((s) => ({ path: `/hizmetler/${s.slug}/`, image: (servicePhoto(s.slug) ?? scene(s.cover, s.slug, s.name)).src })),
     ...districts.map((d) => ({ path: `/bolgeler/${d.slug}/`, image: `/images/sahneler/${d.slug}-${d.recommended[0].service}.webp` })),
-    ...districts.flatMap((d) => services.map((s) => ({ path: `/bolgeler/${d.slug}/${s.slug}/`, image: `/images/sahneler/${d.slug}-${s.slug}.webp` }))),
+    ...districts.flatMap((d) => services.map((s) => ({ path: `/bolgeler/${d.slug}/${s.slug}/`, image: (servicePhoto(s.slug, '', true) ?? scene(d.slug, s.slug, s.name)).src }))),
     ...posts.map((p) => ({ path: `/blog/${p.slug}/`, mod: p.updated })),
   ];
   const body = urls.map((x) => `<url><loc>${abs(x.path)}</loc><lastmod>${x.mod ?? day}</lastmod>${x.image ? `<image:image><image:loc>${abs(x.image)}</image:loc></image:image>` : ''}</url>`).join('\n');
