@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { wa, waMeasure } from '../config/site';
+interface Props { label?: string; service?: string; place?: string; general?: boolean; spoken?: string }
+const { label = "WhatsApp'tan Fiyat Al", service, place, general, spoken } = Astro.props;
+---
+<a class="btn wa" href={general ? wa() : waMeasure(service, place)} target="_blank" rel="noopener" data-donusum="whatsapp" aria-label={spoken}><Icon name="wa" />{label}</a>

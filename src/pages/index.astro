@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import DistrictTile from '../components/DistrictTile.astro';
+import FaqList from '../components/FaqList.astro';
+import MapCard from '../components/MapCard.astro';
+import Searches from '../components/Searches.astro';
+import PostCard from '../components/PostCard.astro';
+import { services } from '../data/services';
+import { districts } from '../data/districts';
+import { projects } from '../data/projects';
+import { posts } from '../data/posts';
+import { keywords } from '../data/keywords';
+import { serviceBySlug } from '../data/services';
+import { scene } from '../lib/images';
+import { faqPage } from '../lib/schema';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+const hero = { src: '/images/kapak.webp', srcset: '/images/sahneler/merkez-jiletli-tel-800.webp 800w, /images/sahneler/merkez-jiletli-tel.webp 1600w, /images/kapak.webp 2400w', alt: 'Hasan Dağı önünde Aksaray tel örgü ve jiletli tel hattı, temsili çizim', illustration: true };
+const faq = [
+  { q: 'Aksaray’da tel örgü metre fiyatı ne kadar?', a: 'Fiyat; tel kalınlığı, yükseklik, direk tipi, zemin ve toplam uzunluğa göre değişir. Sabit bir rakam yazmak yanıltıcı olur. Ölçünüzü WhatsApp’tan gönderin, size özel fiyatı yazalım.' },
+  { q: 'Keşif için ücret alıyor musunuz?', a: 'Hayır, Aksaray ve ilçelerinde keşif ücretsizdir.' },
+  { q: 'Hangi ilçelere hizmet veriyorsunuz?', a: `Aksaray Merkez, OSB, Ortaköy, Eskil, Gülağaç, Güzelyurt, Sarıyahşi, Ağaçören ve Sultanhanı’na geliyoruz. ${site.nearbyProvinces.slice(0, 3).join(', ')} gibi çevre illerden de iş alıyoruz.` },
+  { q: 'Yalnızca malzeme satın alabilir miyim?', a: 'Evet. Tel, direk ve panelleri montajsız da alabilirsiniz. Miktarı ve teslim yerini yazmanız yeterli.' },
+];
+---
+<Base title="Aksaray Tel Örgü ve Tel Çit Montajı | Aksaray Tel Çit" description="Aksaray tel örgü, panel çit, jiletli tel ve dikenli tel montajı. 20+ yıl deneyim, 500+ proje, ücretsiz keşif. Ölçünüzü WhatsApp’tan gönderin, fiyat alın." path="/" schema={[faqPage(faq)]}>
+  <Hero home title="Aksaray tel örgü ve tel çit montajı" text="Tarla, fabrika, okul ve ev çevresi için direğinden kapısına kadar kuruyoruz. Ölçüyü WhatsApp’tan yazın, fiyatı alın." img={hero} />
+  <section class="bolum"><div class="kap">
+    <div class="bas"><h2>Neyi çevirmek istiyorsunuz?</h2><p>Her ürünün altındaki butonla o ürüne ait hazır mesaj açılır, ölçüyü doldurup gönderirsiniz.</p></div>
+    <div class="urunler">{services.map((s, i) => <ServiceCard s={s} wide={i < 2} />)}</div>
+  </div></section>
+  <QuoteForm />
+  <section class="bolum beyaz"><div class="kap">
+    <div class="bas"><h2>İlçenize göre tel örgü montajı</h2><p>Eskil’in tuzlu ovasıyla Güzelyurt’un kayalık yamacına aynı çit yapılmaz. İlçenizi seçin, zemine uygun önerileri görün.</p></div>
+    <div class="ilceler">{districts.map((d) => <DistrictTile d={d} />)}</div>
+  </div></section>
+  <section class="bolum"><div class="kap iki">
+    <div class="metin">
+      <h2>Çitin ömrünü montaj belirler</h2>
+      <p class="lead">Aynı tel, doğru kurulduğunda yıllarca dik durur; köşe direği payandasız bırakıldığında ikinci kışta sarkar.</p>
+      <p>Köşe ve kapı direklerini betonlarız, uzun hatlara gergi noktası koyarız, kesilen galvanizli yerleri kapatırız. Teklifte tel ve direk kalınlığını milimetre olarak yazarız ki başka tekliflerle eşit şartlarda karşılaştırabilesiniz.</p>
+      <p><a href={u('/blog/cit-montaj-oncesi-bilinmesi-gerekenler/')}>Montajdan önce bilmeniz gereken 7 şey</a></p>
+    </div>
+    <dl class="sayilar">{site.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
+  </div></section>
+  <section class="bolum beyaz"><div class="kap">
+    <div class="bas"><h2>Referanslarımızdan</h2></div>
+    <ul class="oneri">{projects.map((p) => { const i = scene(p.scene, p.service, serviceBySlug(p.service).name); return <li><img src={u(i.src.replace('.webp', '-800.webp'))} alt={i.alt} width="800" height="500" loading="lazy" /><div><h3>{p.title}</h3><p>{p.place}. {p.text}</p></div><a class="btn cizgili" href={u('/referanslar/')}>Referansı Gör</a></li>; })}</ul>
+  </div></section>
+  <section class="bolum"><div class="kap"><div class="bas"><h2>Karar vermeden önce okuyun</h2></div><div class="yazilar">{posts.slice(0, 3).map((p) => <PostCard p={p} />)}</div></div></section>
+  <FaqList items={faq} title="Sık sorulan sorular" />
+  <Searches title="Sık arananlar" links={keywords} />
+  <MapCard />
+</Base>

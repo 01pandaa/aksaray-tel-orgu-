@@ -1,0 +1,51 @@
+{
+  "_not": "Kaynak: eski sitedeki ürün görselleri. 'npm run images' bu listeyi okuyup orijinalleri public/ altına indirir.",
+  "sourceOrigin": "https://aksaraytelorgu.com",
+  "products": {
+    "jiletli-tel": {
+      "source": "/urunler/jiletli-tel.webp",
+      "file": "/images/urunler/jiletli-tel.webp",
+      "alt": "Galvanizli jiletli tel rulosu, keskin bıçaklı helezon yapı"
+    },
+    "panel-cit": {
+      "source": "/urunler/panel-cit.webp",
+      "file": "/images/urunler/panel-cit.webp",
+      "alt": "Yeşil toz boyalı 3D panel çit, üç bükümlü model"
+    },
+    "kafes-tel": {
+      "source": "/urunler/kafes-tel.webp",
+      "file": "/images/urunler/kafes-tel.webp",
+      "alt": "Galvanizli kafes tel örgü rulosu ve gergi borusu"
+    },
+    "dikenli-tel": {
+      "source": "/urunler/dikenli-tel.webp",
+      "file": "/images/urunler/dikenli-tel.webp",
+      "alt": "Galvanizli çift bükümlü dikenli tel rulosu"
+    },
+    "panjur-cit": {
+      "source": "/urunler/panjur-cit.webp",
+      "file": "/images/urunler/panjur-cit.webp",
+      "alt": "Antrasit panjur çit, çift kanatlı lamelli bahçe kapısı"
+    },
+    "cim-cit": {
+      "source": "/urunler/cim-cit.webp",
+      "file": "/images/urunler/cim-cit.webp",
+      "alt": "Yapay sarmaşık yapraklı çim çit paneli ve kanca sistemi"
+    },
+    "beton-direk": {
+      "source": "/urunler/beton-direk.webp",
+      "file": "/images/urunler/beton-direk.webp",
+      "alt": "Tel örgü için donatılı beton direk"
+    },
+    "demir-direk": {
+      "source": "/urunler/demir-direk.webp",
+      "file": "/images/urunler/demir-direk.webp",
+      "alt": "Jiletli tel konsollu galvanizli demir direk"
+    },
+    "tel-cit": {
+      "source": "/urunler/tel-cit.webp",
+      "file": "/images/urunler/tel-cit.webp",
+      "alt": "Kare gözlü kaynaklı tel panel ve kafes tel rulosu"
+    }
+  }
+}

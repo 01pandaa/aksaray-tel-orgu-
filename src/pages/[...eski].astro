@@ -1,0 +1,9 @@
+---
+// Eski site adreslerinden yeni sayfalara yönlendirme (statik barındırmada 301 yerine)
+import { redirects } from '../data/redirects';
+import { abs, u } from '../lib/url';
+export const getStaticPaths = () => Object.entries(redirects).map(([eski, yeni]) => ({ params: { eski }, props: { yeni } }));
+const { yeni } = Astro.props as { yeni: string };
+---
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8" /><title>Yönlendiriliyor</title><meta http-equiv="refresh" content={`0;url=${u(yeni)}`} /><link rel="canonical" href={abs(yeni)} /></head><body><a href={u(yeni)}>Sayfanın yeni adresi</a></body></html>

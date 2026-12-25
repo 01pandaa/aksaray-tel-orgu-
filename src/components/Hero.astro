@@ -1,0 +1,21 @@
+---
+import type { Img } from '../lib/images';
+import Icon from './Icon.astro';
+import WaButton from './WaButton.astro';
+import { tel } from '../config/site';
+import { u } from '../lib/url';
+interface Props { title: string; text: string; img: Img; crumbs?: { name: string; path: string }[]; home?: boolean; service?: string; place?: string; actions?: boolean }
+const { title, text, img, crumbs, home, service, place, actions = true } = Astro.props;
+const set = img.srcset?.split(', ').map((s) => u(s)).join(', ');
+---
+<section class:list={['kapak', home ? 'ana' : 'ic']}>
+  <img src={u(img.src)} srcset={set} sizes="(max-width: 760px) 160vw, 100vw" alt={img.alt} width="1600" height="800" fetchpriority="high" />
+  <div class="kap">
+    {crumbs && <nav class="iz" aria-label="Sayfa yolu"><ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={u(c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>}
+    <h1>{title}</h1>
+    <p>{text}</p>
+    {actions && <div class="btnler"><WaButton service={service} place={place} general={home} /><a class="btn ara" href={tel} data-donusum="arama"><Icon name="tel" />Hemen Ara</a></div>}
+    {home && <ul class="rozet"><li><Icon name="check" />500+ tamamlanan proje</li><li><Icon name="check" />20+ yıl deneyim</li><li><Icon name="check" />Ücretsiz keşif</li></ul>}
+  </div>
+  {img.illustration && <p class="temsili">Temsili görsel</p>}
+</section>

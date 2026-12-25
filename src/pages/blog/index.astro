@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import PostCard from '../../components/PostCard.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import { posts } from '../../data/posts';
+import { scene } from '../../lib/images';
+import { crumbs } from '../../lib/schema';
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Blog', path: '/blog/' }];
+const img = scene('agacoren', 'kafes-tel', 'Kafes tel');
+---
+<Base title="Çit ve Tel Örgü Rehberi" description="Jiletli tel çeşitleri, panel çit ile dikenli tel karşılaştırması, tarla çiti seçimi ve galvanizli tel bakımı üzerine kısa rehberler." path="/blog/" image={img.src} schema={[crumbs(c)]}>
+  <Hero title="Çit ve tel örgü rehberi" text="Hangi çit, hangi direk, ne zaman montaj? Karar vermenize yarayacak kısa yazılar." img={img} crumbs={c} />
+  <section class="bolum"><div class="kap"><h2 style="margin-bottom:2rem">Yazılar</h2><div class="yazilar">{posts.map((p) => <PostCard p={p} />)}</div></div></section>
+  <QuoteForm />
+</Base>

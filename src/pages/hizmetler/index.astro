@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import Searches from '../../components/Searches.astro';
+import { services } from '../../data/services';
+import { districts, pairLabel } from '../../data/districts';
+import { scene } from '../../lib/images';
+import { crumbs } from '../../lib/schema';
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Hizmetler', path: '/hizmetler/' }];
+const img = scene('sultanhani', 'kafes-tel', 'Kafes tel');
+---
+<Base title="Çit Sistemleri ve Tel Örgü Çeşitleri" description="Aksaray’da kafes tel, jiletli tel, dikenli tel, 3D panel çit, panjur ve çim çit, beton ve demir direk. Ölçüleri karşılaştırın, WhatsApp’tan fiyat alın." path="/hizmetler/" image={img.src} schema={[crumbs(c)]}>
+  <Hero title="Çit sistemleri ve tel örgü çeşitleri" text="Ölçüleri ve kullanım yerlerini karşılaştırın. Kararsız kalırsanız arazinin fotoğrafını gönderin, uygun olanı söyleyelim." img={img} crumbs={c} />
+  <section class="bolum"><div class="kap"><h2 style="margin-bottom:2rem">Bütün ürün ve hizmetler</h2><div class="urunler">{services.map((s, i) => <ServiceCard s={s} wide={i < 2} />)}</div></div></section>
+  <QuoteForm />
+  <Searches title="Bölgesel aramalar" links={districts.flatMap((d) => d.recommended.slice(0, 2).map((r) => ({ text: pairLabel(d, services.find((s) => s.slug === r.service)!.name), href: `/bolgeler/${d.slug}/${r.service}/` })))} />
+</Base>

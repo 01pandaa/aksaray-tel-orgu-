@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/sofia-sans';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '../styles/tema.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, tel, waMeasure } from '../config/site';
+import { abs, u, json } from '../lib/url';
+import { business } from '../lib/schema';
+interface Props { title: string; description: string; path: string; image?: string; schema?: object[]; noindex?: boolean; type?: string; service?: string; place?: string }
+const { title, description, path, image = '/images/kapak.webp', schema = [], noindex, type = 'website', service, place } = Astro.props;
+const full = title.includes(site.name) || title.length > 48 ? title : `${title} | ${site.name}`;
+const graph = { '@context': 'https://schema.org', '@graph': [business(), ...schema] };
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path)} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#1b232a" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:image" content={abs(image)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={json(graph)} />
+    {site.gtmId && <script is:inline define:vars={{ id: site.gtmId, host: site.gtmHost }}>
+      if (location.hostname.replace(/^www\./, '') === host) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+        document.head.appendChild(s);
+      }
+    </script>}
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <Header path={path} />
+    <main id="icerik"><slot /></main>
+    <Footer />
+    <div class="bar" role="region" aria-label="Hızlı iletişim">
+      <a class="btn ara" href={tel} data-donusum="arama"><Icon name="tel" />Hemen Ara</a>
+      <a class="btn wa" href={waMeasure(service, place)} target="_blank" rel="noopener" data-donusum="whatsapp"><Icon name="wa" />WhatsApp</a>
+    </div>
+    <script>
+      declare global { interface Window { dataLayer?: unknown[] } }
+      // Ölçü formu: alanlardan hazır WhatsApp mesajı oluşturur
+      document.querySelectorAll<HTMLFormElement>('form[data-tel]').forEach((form) =>
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const d = new FormData(form);
+          const v = (k: string) => String(d.get(k) ?? '').trim();
+          const lines = ['Merhaba, tel çit için fiyat almak istiyorum.', `Çit tipi: ${v('hizmet') || 'Kararsızım, öneri istiyorum'}`];
+          if (v('ilce')) lines.push(`Bölge: ${v('ilce')}`);
+          if (v('uzunluk')) lines.push(`Uzunluk: ${v('uzunluk')} m`);
+          if (v('yukseklik')) lines.push(`Yükseklik: ${v('yukseklik').replace('.', ',')} m`);
+          const url = `https://wa.me/${form.dataset.tel}?text=${encodeURIComponent(lines.join('\n'))}`;
+          if (!window.open(url, '_blank')) location.href = url;
+        }),
+      );
+      document.querySelectorAll<HTMLButtonElement>('[data-kopyala]').forEach((b) => {
+        const label = b.textContent;
+        b.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(b.dataset.kopyala ?? '');
+            b.textContent = 'Adres kopyalandı';
+          } catch {
+            b.textContent = 'Kopyalanamadı, adresi elle seçin';
+          }
+          setTimeout(() => (b.textContent = label), 2500);
+        });
+      });
+      // Google Tag Manager için dönüşüm olayları: arama_tiklama, whatsapp_tiklama
+      document.addEventListener('click', (e) => {
+        const el = (e.target as Element).closest<HTMLElement>('[data-donusum]');
+        if (el) (window.dataLayer ??= []).push({ event: `${el.dataset.donusum}_tiklama`, sayfa: location.pathname });
+      });
+    </script>
+  </body>
+</html>

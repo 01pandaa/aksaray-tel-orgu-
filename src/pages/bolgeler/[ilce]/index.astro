@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import Gallery from '../../../components/Gallery.astro';
+import FaqList from '../../../components/FaqList.astro';
+import DistrictTile from '../../../components/DistrictTile.astro';
+import Searches from '../../../components/Searches.astro';
+import MapCard from '../../../components/MapCard.astro';
+import WaButton from '../../../components/WaButton.astro';
+import { services, serviceBySlug } from '../../../data/services';
+import { districts, pairLabel, districtBySlug, type District } from '../../../data/districts';
+import { productImage, scene, realPhotos } from '../../../lib/images';
+import { crumbs, faqPage, service } from '../../../lib/schema';
+import { u } from '../../../lib/url';
+export const getStaticPaths = () => districts.map((d) => ({ params: { ilce: d.slug }, props: { d } }));
+const { d } = Astro.props as { d: District };
+const path = `/bolgeler/${d.slug}/`;
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Bölgeler', path: '/bolgeler/' }, { name: d.name, path }];
+const rec = d.recommended.map((r) => ({ ...r, s: serviceBySlug(r.service) }));
+const img = scene(d.slug, rec[0].s.slug, rec[0].s.name);
+const gallery = [...realPhotos(d.slug, `${d.name} tel örgü`), ...rec.slice(1).map((r) => scene(d.slug, r.s.slug, r.s.name))];
+---
+<Base title={d.title} description={`${d.lead} ${rec.slice(0, 3).map((r) => r.s.name).join(', ')} ve diğer çit sistemleri. Ücretsiz keşif, WhatsApp’tan fiyat.`} path={path} image={img.src} schema={[crumbs(c), ...rec.map((r) => service(r.s, `${path}${r.s.slug}/`, d.name, r.why)), faqPage(d.faq)]} place={d.name}>
+  <Hero title={d.title} text={d.lead} img={img} crumbs={c} place={d.name} />
+  <section class="bolum"><div class="kap iki">
+    <div class="metin"><h2>{d.loc} çit yaptırırken</h2>{d.body.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}</div>
+    <aside class="yan">
+      <div class="not"><p><strong>Zemin</strong>{d.ground}</p></div>
+      <table class="tablo"><caption>{d.name} bilgileri</caption><tbody>
+        <tr><th scope="row">Öne çıkan işler</th><td>{d.profile}</td></tr>
+        <tr><th scope="row">Geldiğimiz yerler</th><td>{d.settlements.join(', ')}</td></tr>
+        <tr><th scope="row">Keşif</th><td>Ücretsiz</td></tr>
+      </tbody></table>
+      <WaButton label={`${d.name} için Ölçü Gönder`} place={d.name} />
+    </aside>
+  </div></section>
+  <section class="bolum beyaz"><div class="kap">
+    <div class="bas"><h2>{d.dat} uygun çit önerileri</h2></div>
+    <ul class="oneri">{rec.map(({ s, why }) => { const p = (s.product && productImage(s.product)) || scene(d.slug, s.slug, s.name); return <li><img src={u(p.src)} alt={p.alt} width="800" height="500" loading="lazy" /><div><h3><a href={u(`${path}${s.slug}/`)}>{d.slug === 'osb' && s.slug === 'osb-guvenlik-citi' ? 'Aksaray OSB Güvenlik Çiti' : `${d.name} ${s.name}`}</a></h3><p>{why}</p></div><WaButton label="Ölçü Gönder" service={s.name} place={d.name} spoken={`${d.name} ${s.name} için WhatsApp'tan ölçü gönder`} /></li>; })}</ul>
+  </div></section>
+  <QuoteForm place={d.slug} />
+  <Gallery title={`${d.name} çit görselleri`} images={gallery} />
+  <FaqList items={d.faq} title={`${d.loc} sık sorulanlar`} />
+  <Searches title={`${d.name} bölgesel aramalar`} links={services.map((s) => ({ text: pairLabel(d, s.name), href: `${path}${s.slug}/` }))} />
+  <section class="bolum" style="padding-top:0"><div class="kap"><div class="bas"><h2>Yakın bölgeler</h2></div><div class="ilceler">{d.neighbors.slice(0, 6).map((n) => <DistrictTile d={districtBySlug(n)} />)}</div></div></section>
+  <MapCard title={`${d.name} için bize ulaşın`} place={d.name} />
+</Base>

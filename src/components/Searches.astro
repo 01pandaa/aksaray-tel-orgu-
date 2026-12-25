@@ -1,0 +1,6 @@
+---
+import { u } from '../lib/url';
+interface Props { title: string; links: { text: string; href: string }[] }
+const { title, links } = Astro.props;
+---
+<section class="bolum"><div class="kap"><div class="bas"><h2>{title}</h2></div><ul class="etiketler">{links.map((l) => <li><a href={u(l.href)}>{l.text}</a></li>)}</ul></div></section>

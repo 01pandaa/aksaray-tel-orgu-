@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { services } from '../data/services';
+import { districts } from '../data/districts';
+import { site } from '../config/site';
+interface Props { service?: string; place?: string }
+const { service, place } = Astro.props;
+const id = 'olcu';
+---
+<section class="bolum olcu-blok" id="olcu-gonder" aria-labelledby={id}>
+  <div class="kap">
+    <div>
+      <h2 id={id}>Ölçüyü yazın, fiyatı WhatsApp’tan alın</h2>
+      <p>Tam ölçü bilmeniz gerekmez, yaklaşık uzunluk ön fiyat için yeter. Araziden bir fotoğraf eklerseniz daha isabetli olur.</p>
+    </div>
+    <form class="form" data-tel={site.whatsapp}>
+      <label>Çit tipi<select name="hizmet"><option value="">Kararsızım, siz önerin</option>{services.map((s) => <option selected={s.slug === service}>{s.name}</option>)}</select></label>
+      <label>İlçe veya bölge<select name="ilce"><option value="">Seçin</option>{districts.map((d) => <option selected={d.slug === place}>{d.name}</option>)}<option>Aksaray dışı</option></select></label>
+      <label>Uzunluk (metre)<input name="uzunluk" type="number" min="1" inputmode="numeric" placeholder="Örnek: 120" /></label>
+      <label>Yükseklik (metre)<input name="yukseklik" type="number" min="0.5" max="6" step="0.1" inputmode="decimal" placeholder="Örnek: 1,5" /></label>
+      <button class="btn wa" type="submit" data-donusum="whatsapp"><Icon name="wa" />Ölçüyü WhatsApp’tan Gönder</button>
+    </form>
+  </div>
+</section>

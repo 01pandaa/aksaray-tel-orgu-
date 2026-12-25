@@ -1,0 +1,10 @@
+---
+import type { District } from '../data/districts';
+import { scene } from '../lib/images';
+import { serviceBySlug } from '../data/services';
+import { u } from '../lib/url';
+const { d } = Astro.props as { d: District };
+const s = serviceBySlug(d.recommended[0].service);
+const img = scene(d.slug, s.slug, s.name);
+---
+<a class="ilce" href={u(`/bolgeler/${d.slug}/`)}><img src={u(img.src.replace('.webp', '-800.webp'))} alt={img.alt} width="800" height="400" loading="lazy" /><span><strong>{d.name}</strong>{d.profile}</span></a>

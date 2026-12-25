@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Gallery from '../components/Gallery.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { projects } from '../data/projects';
+import { serviceBySlug } from '../data/services';
+import { scene, realPhotos } from '../lib/images';
+import { crumbs } from '../lib/schema';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Referanslar', path: '/referanslar/' }];
+const img = scene('okul', 'panel-cit', '3D panel çit');
+const real = realPhotos('referanslar', 'Aksaray Tel Çit uygulaması');
+const gallery = [...real, scene('osb', 'jiletli-tel', 'Jiletli tel'), scene('eskil', 'tarim-arazisi-cevreleme', 'Tarım arazisi çevreleme'), scene('villa', 'panjur-cit', 'Panjur çit')];
+---
+<Base title="Referanslar ve Tamamlanan Çit Projeleri" description="Aksaray OSB çevre güvenliği, 50 dönüm tarla çevirme ve okul bahçesi panel çit. 500+ tamamlanan projeden örnekler." path="/referanslar/" image={img.src} schema={[crumbs(c)]}>
+  <Hero title="Tamamlanan çit projelerinden örnekler" text="Sanayi parselinden okul bahçesine, 500’den fazla projeden seçtiklerimiz." img={img} crumbs={c} />
+  <section class="bolum beyaz"><div class="kap">
+    <h2 style="margin-bottom:2rem">Projeler</h2>
+    <ul class="oneri">{projects.map((p) => { const s = serviceBySlug(p.service); const i = scene(p.scene, p.service, s.name); return <li><img src={u(i.src.replace('.webp', '-800.webp'))} alt={i.alt} width="800" height="500" loading="lazy" /><div><h3>{p.title}</h3><p>{p.type}, {p.place}. {p.text}</p></div><a class="btn cizgili" href={u(`/hizmetler/${s.slug}/`)}>{s.name}</a></li>; })}</ul>
+    <dl class="sayilar" style="margin-top:3rem">{site.metrics.map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}</dl>
+  </div></section>
+  <Gallery title="Uygulama galerisi" images={gallery} />
+  <QuoteForm />
+</Base>

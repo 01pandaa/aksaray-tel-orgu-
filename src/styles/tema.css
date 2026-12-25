@@ -1,0 +1,15 @@
+/* RENK PALETİ: sitenin bütün renkleri yalnızca bu dosyadadır. */
+:root {
+  --murekkep: #1b232a;      /* koyu antrasit: başlık, footer, koyu bloklar */
+  --celik: #55636c;         /* ikincil metin */
+  --cizgi: #cfd6d9;         /* ince çizgiler */
+  --zemin: #eff1f1;         /* sayfa zemini */
+  --kagit: #ffffff;         /* kart ve form zemini */
+  --vurgu: #ffc20e;         /* güvenlik sarısı: arama butonu, form bloğu */
+  --vurgu-koyu: #e6ab00;    /* sarı butonun üstüne gelince */
+  --vurgu-ustu: #1b232a;    /* sarı zemindeki yazı */
+  --baglanti: #7a4d00;      /* açık zemindeki bağlantı */
+  --wa: #0f7a3f;            /* WhatsApp butonu */
+  --wa-koyu: #0b6132;
+  --koyu-metin: #c4ced3;    /* koyu zeminde ikincil metin */
+}

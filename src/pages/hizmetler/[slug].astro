@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import Gallery from '../../components/Gallery.astro';
+import FaqList from '../../components/FaqList.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Searches from '../../components/Searches.astro';
+import MapCard from '../../components/MapCard.astro';
+import WaButton from '../../components/WaButton.astro';
+import { services, serviceBySlug, type Service } from '../../data/services';
+import { districts, pairLabel } from '../../data/districts';
+import { productImage, scene, realPhotos } from '../../lib/images';
+import { crumbs, faqPage, service } from '../../lib/schema';
+import { u } from '../../lib/url';
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Service };
+const path = `/hizmetler/${s.slug}/`;
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Hizmetler', path: '/hizmetler/' }, { name: s.name, path }];
+const img = scene(s.cover, s.slug, s.name);
+const product = s.product ? productImage(s.product) : null;
+const gallery = [...realPhotos(s.slug, `Aksaray ${s.name}`), ...s.scenes.map((x) => scene(x, s.slug, s.name))];
+const lower = s.name.toLocaleLowerCase('tr').replace('osb', 'OSB').replace('3d', '3D');
+---
+<Base title={s.title} description={`${s.short} ${s.specLine}. Aksaray ve ilçelerinde ücretsiz keşif ve montaj. Ölçünüzü WhatsApp’tan gönderin.`} path={path} image={img.src} schema={[crumbs(c), service(s, path), faqPage(s.faq)]} service={s.name}>
+  <Hero title={s.title} text={s.short} img={img} crumbs={c} service={s.name} />
+  <section class="bolum"><div class="kap iki">
+    <div class="metin">
+      <h2>{s.name} hakkında</h2>
+      <p class="lead">{s.intro}</p>
+      {s.body.map((p) => <p>{p}</p>)}
+      <h2>Nerelerde kullanılır?</h2>
+      <ul>{s.uses.map((x) => <li>{x}</li>)}</ul>
+    </div>
+    <aside class="yan">
+      {product && <img src={u(product.src)} alt={product.alt} width="1155" height="627" />}
+      <table class="tablo"><caption>Ölçü ve özellikler</caption><tbody>{s.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+      <WaButton label="Ölçü Gönder, Fiyat Al" service={s.name} />
+    </aside>
+  </div></section>
+  <QuoteForm service={s.slug} />
+  <Gallery title={`${s.name} uygulama görselleri`} images={gallery} />
+  <FaqList items={s.faq} title={`${s.name} hakkında sorular`} />
+  <section class="bolum"><div class="kap"><div class="bas"><h2>Birlikte düşünülen ürünler</h2></div><div class="urunler ucler">{s.related.map((r) => <ServiceCard s={serviceBySlug(r)} />)}</div></div></section>
+  <Searches title={`İlçelere göre ${lower}`} links={districts.map((d) => ({ text: pairLabel(d, s.name), href: `/bolgeler/${d.slug}/${s.slug}/` }))} />
+  <MapCard service={s.name} />
+</Base>

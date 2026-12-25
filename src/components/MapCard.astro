@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import WaButton from './WaButton.astro';
+import { site, tel, mapsEmbed, mapsLink } from '../config/site';
+interface Props { title?: string; service?: string; place?: string }
+const { title = 'Aksaray’daki yerimiz', service, place } = Astro.props;
+const socials = Object.entries(site.social).filter(([, v]) => v);
+---
+<section class="bolum beyaz"><div class="kap"><div class="konum">
+  <div class="bilgi">
+    <h2>{title}</h2>
+    <address>{site.address.full}<br /><a href={tel} data-donusum="arama">{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a>
+      {socials.map(([n, h]) => <><br /><a href={h} target="_blank" rel="noopener">{n}</a></>)}
+    </address>
+    <div class="btnler">
+      <WaButton label="WhatsApp’tan Yaz" service={service} place={place} />
+      <a class="btn cizgili" href={mapsLink} target="_blank" rel="noopener"><Icon name="pin" />Yol Tarifi</a>
+      <button class="btn cizgili" type="button" data-kopyala={site.address.full}>Adresi Kopyala</button>
+    </div>
+  </div>
+  <iframe src={mapsEmbed} title={`${site.name} konumu, Google Haritalar`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div></div></section>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Gallery from '../../components/Gallery.astro';
+import PostCard from '../../components/PostCard.astro';
+import WaButton from '../../components/WaButton.astro';
+import { posts, type Post } from '../../data/posts';
+import { serviceBySlug } from '../../data/services';
+import { scene } from '../../lib/images';
+import { crumbs, businessId } from '../../lib/schema';
+import { abs, u } from '../../lib/url';
+export const getStaticPaths = () => posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props as { p: Post };
+const path = `/blog/${p.slug}/`;
+const s = serviceBySlug(p.service);
+const img = scene(p.scene, s.slug, s.name);
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Blog', path: '/blog/' }, { name: p.title, path }];
+const article = { '@type': 'BlogPosting', headline: p.title, description: p.summary, image: abs(img.src), datePublished: p.date, dateModified: p.updated, inLanguage: 'tr', mainEntityOfPage: abs(path), author: { '@id': businessId }, publisher: { '@id': businessId } };
+const fmt = (d: string) => new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const others = [...posts, ...posts].slice(posts.indexOf(p) + 1, posts.indexOf(p) + 4);
+---
+<Base title={p.title} description={p.summary} path={path} image={img.src} type="article" schema={[crumbs(c), article]} service={s.name}>
+  <Hero title={p.title} text={p.summary} img={img} crumbs={c} actions={false} />
+  <section class="bolum beyaz"><div class="kap iki">
+    <article class="metin">
+      <p>{p.category}, <time datetime={p.updated}>{fmt(p.updated)}</time> tarihinde güncellendi</p>
+      {p.sections.map((x) => <><h2>{x.h}</h2>{x.p.map((t) => <p>{t}</p>)}{x.list && <ul>{x.list.map((l) => <li>{l}</li>)}</ul>}</>)}
+    </article>
+    <aside class="yan"><div class="not"><p><strong>{s.name}</strong>{s.short} <a href={u(`/hizmetler/${s.slug}/`)}>Ölçüler ve ayrıntılar</a></p></div><WaButton label="Ölçü Gönder, Fiyat Al" service={s.name} /></aside>
+  </div></section>
+  <Gallery title="İlgili görseller" images={p.gallery.map(([a, b]) => scene(a, b, serviceBySlug(b).name))} />
+  <section class="bolum beyaz"><div class="kap"><div class="bas"><h2>Diğer yazılar</h2></div><div class="yazilar">{others.map((x) => <PostCard p={x} />)}</div></div></section>
+</Base>

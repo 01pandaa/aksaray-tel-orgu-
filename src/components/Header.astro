@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { site, tel, wa } from '../config/site';
+import { u } from '../lib/url';
+const { path } = Astro.props as { path: string };
+const links = [['Hizmetler', '/hizmetler/'], ['İlçeler', '/bolgeler/'], ['Referanslar', '/referanslar/'], ['Blog', '/blog/'], ['Hakkımızda', '/hakkimizda/'], ['İletişim', '/iletisim/']] as const;
+const cur = (h: string) => (path === h ? 'page' : path.startsWith(h) ? 'true' : undefined);
+---
+<header class="ust">
+  <div class="kap">
+    <a class="marka" href={u('/')}><img src={u('/favicon.svg')} alt="" width="38" height="38" />{site.name}</a>
+    <nav class="genis" aria-label="Ana menü"><ul>{links.map(([t, h]) => <li><a href={u(h)} aria-current={cur(h)}>{t}</a></li>)}</ul></nav>
+    <a class="btn ara" href={tel} data-donusum="arama"><Icon name="tel" /><span class="yazi-m">Hemen Ara</span></a>
+    <a class="btn wa" href={wa()} target="_blank" rel="noopener" data-donusum="whatsapp"><Icon name="wa" /><span class="yazi-m">WhatsApp</span></a>
+    <details class="menu"><summary>Menü</summary><nav aria-label="Mobil menü"><ul>{links.map(([t, h]) => <li><a href={u(h)} aria-current={cur(h)}>{t}</a></li>)}</ul></nav></details>
+  </div>
+</header>

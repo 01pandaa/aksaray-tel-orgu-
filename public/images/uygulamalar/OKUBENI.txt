@@ -1,0 +1,5 @@
+Gerçek uygulama fotoğraflarını buraya, aşağıdaki adlarla açacağınız klasörlere koyun. Galeride en başa otomatik eklenir.
+  kafes-tel/ jiletli-tel/ dikenli-tel/ panel-cit/ panjur-cit/ cim-cit/ beton-direk/ demir-direk/ osb-guvenlik-citi/ tarim-arazisi-cevreleme/
+  merkez/ osb/ ortakoy/ eskil/ sultanhani/ gulagac/ guzelyurt/ sariyahsi/ agacoren/
+  eskil-dikenli-tel/  (ilçe ve ürün birlikte)      referanslar/      hakkimizda/
+Dosya adı görselin alt metni olur: "eskil-yem-deposu-jiletli-tel.jpg" gibi açıklayıcı ad verin.

@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Hero from '../../../components/Hero.astro';
+import QuoteForm from '../../../components/QuoteForm.astro';
+import Gallery from '../../../components/Gallery.astro';
+import FaqList from '../../../components/FaqList.astro';
+import Searches from '../../../components/Searches.astro';
+import MapCard from '../../../components/MapCard.astro';
+import WaButton from '../../../components/WaButton.astro';
+import { services, serviceBySlug, type Service } from '../../../data/services';
+import { districts, pairLabel, districtBySlug, type District } from '../../../data/districts';
+import { productImage, scene, realPhotos } from '../../../lib/images';
+import { crumbs, faqPage, service } from '../../../lib/schema';
+import { u } from '../../../lib/url';
+export const getStaticPaths = () => districts.flatMap((d) => services.map((s) => ({ params: { ilce: d.slug, hizmet: s.slug }, props: { d, s } })));
+const { d, s } = Astro.props as { d: District; s: Service };
+const path = `/bolgeler/${d.slug}/${s.slug}/`;
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Bölgeler', path: '/bolgeler/' }, { name: d.name, path: `/bolgeler/${d.slug}/` }, { name: s.name, path }];
+const same = d.slug === 'osb' && s.slug === 'osb-guvenlik-citi';
+const heading = same ? 'Aksaray OSB Güvenlik Çiti' : `${d.name} ${s.name}`;
+const note = d.notes[s.slug];
+if (!note) throw new Error(`Eksik metin: ${d.slug}/${s.slug}`);
+const img = scene(d.slug, s.slug, s.name);
+const product = s.product ? productImage(s.product) : null;
+const di = districts.indexOf(d), si = services.indexOf(s);
+// SSS: hizmetin iki sorusu + ilçenin bir sorusu, sayfaya göre değişir
+const faq = [s.faq[di % 3], s.faq[(di + 1) % 3], d.faq[si % 3]];
+const others = s.related.filter((r) => r !== s.slug).map(serviceBySlug);
+const gallery = [...realPhotos(`${d.slug}-${s.slug}`, heading), ...others.map((o) => scene(d.slug, o.slug, o.name))];
+const low = (n: string) => n.toLocaleLowerCase('tr').replace('osb', 'OSB').replace('3d', '3D');
+const first = note.split('. ')[0] + '.';
+---
+<Base title={`${heading} Fiyatı ve Montajı`} description={`${first} ${s.specLine}. Ücretsiz keşif, WhatsApp’tan fiyat.`} path={path} image={img.src} schema={[crumbs(c), service(s, path, d.name, note), faqPage(faq)]} service={s.name} place={d.name}>
+  <Hero title={`${heading} montajı`} text={s.short} img={img} crumbs={c} service={s.name} place={d.name} />
+  <section class="bolum"><div class="kap iki">
+    <div class="metin">
+      <h2>{same ? 'Aksaray OSB’de güvenlik çiti' : `${d.loc} ${low(s.name)}`}</h2>
+      <p class="lead">{note}</p>
+      <h3>{d.gen} zemini</h3><p>{d.ground}</p>
+      <h3>Ürün hakkında kısa bilgi</h3><p>{s.intro} <a href={u(`/hizmetler/${s.slug}/`)}>{s.name} ayrıntıları</a></p>
+      <h3>Teklif için gerekenler</h3>
+      <ul><li>Yaklaşık uzunluk ve istediğiniz yükseklik</li><li>Kapı sayısı ve genişliği</li><li>{d.name} içindeki konum ve birkaç fotoğraf</li></ul>
+    </div>
+    <aside class="yan">
+      {product && <img src={u(product.src)} alt={`${heading}: ${product.alt}`} width="1155" height="627" />}
+      <table class="tablo"><caption>Ölçü ve özellikler</caption><tbody>{s.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
+      <WaButton label={`${d.name} için Ölçü Gönder`} service={s.name} place={d.name} />
+    </aside>
+  </div></section>
+  <QuoteForm service={s.slug} place={d.slug} />
+  <Gallery title={`${d.loc} birlikte kullanılan sistemler`} images={gallery} />
+  <FaqList items={faq} title="Sık sorulanlar" />
+  <Searches title={`Yakın bölgelerde ${low(s.name)}`} links={d.neighbors.map((n) => ({ text: pairLabel(districtBySlug(n), s.name), href: `/bolgeler/${n}/${s.slug}/` }))} />
+  <Searches title={`${d.name} için diğer çitler`} links={services.filter((x) => x !== s).map((x) => ({ text: pairLabel(d, x.name), href: `/bolgeler/${d.slug}/${x.slug}/` }))} />
+  <MapCard title={`${d.name} için bize ulaşın`} service={s.name} place={d.name} />
+</Base>

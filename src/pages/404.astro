@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Searches from '../components/Searches.astro';
+import { keywords } from '../data/keywords';
+import { scene } from '../lib/images';
+---
+<Base title="Sayfa bulunamadı" description="Aradığınız sayfa taşınmış olabilir." path="/404/" noindex>
+  <Hero title="Bu sayfa yerinde yok" text="Adres değişmiş olabilir. Aşağıdaki bağlantılardan devam edin ya da bize yazın." img={scene('eskil', 'dikenli-tel', 'Dikenli tel')} />
+  <Searches title="Sık arananlar" links={keywords} />
+</Base>

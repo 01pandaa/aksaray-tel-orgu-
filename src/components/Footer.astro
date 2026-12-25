@@ -1,0 +1,38 @@
+---
+import { site, tel, wa, mapsLink } from '../config/site';
+import { services } from '../data/services';
+import { districts } from '../data/districts';
+import { keywords } from '../data/keywords';
+import { scene } from '../lib/images';
+import { u } from '../lib/url';
+const socials = Object.entries(site.social).filter(([, v]) => v);
+const img = scene('merkez', 'jiletli-tel', 'Jiletli tel');
+const pages = [['Ana Sayfa', '/'], ['Tüm Hizmetler', '/hizmetler/'], ['Tüm Bölgeler', '/bolgeler/'], ['Referanslar', '/referanslar/'], ['Blog', '/blog/'], ['Hakkımızda', '/hakkimizda/'], ['İletişim', '/iletisim/']] as const;
+---
+<footer class="alt">
+  <div class="kap">
+    <div class="sutunlar">
+      <div>
+        <a class="marka" href={u('/')}><img src={u('/favicon.svg')} alt="" width="38" height="38" />{site.name}</a>
+        <img class="kapakk" src={u(img.src.replace('.webp', '-800.webp'))} alt={img.alt} width="800" height="400" loading="lazy" />
+        <p>Aksaray ve ilçelerinde tel örgü, panel çit, jiletli tel ve tarla çevirme. Keşif ücretsizdir.</p>
+      </div>
+      <nav aria-label="Hızlı sayfalar"><h2>Hızlı sayfalar</h2><ul>{pages.map(([t, h]) => <li><a href={u(h)}>{t}</a></li>)}</ul></nav>
+      <nav aria-label="Hizmetler"><h2>Hizmetler</h2><ul>{services.map((s) => <li><a href={u(`/hizmetler/${s.slug}/`)}>{s.name}</a></li>)}</ul></nav>
+      <nav aria-label="İlçe sayfaları"><h2>İlçe sayfaları</h2><ul>{districts.map((d) => <li><a href={u(`/bolgeler/${d.slug}/`)}>{d.name} tel örgü</a></li>)}</ul></nav>
+      <div>
+        <h2>İletişim ve konum</h2>
+        <address>
+          <a href={tel} data-donusum="arama">{site.phone}</a><br />
+          <a href={wa()} target="_blank" rel="noopener" data-donusum="whatsapp">WhatsApp’tan yazın</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          <a href={mapsLink} target="_blank" rel="noopener">{site.address.full}</a>
+        </address>
+        {socials.length > 0 && <p style="margin-top:1rem">{socials.map(([n, h], i) => <>{i > 0 && ', '}<a href={h} target="_blank" rel="noopener">{n}</a></>)}</p>}
+      </div>
+    </div>
+    <nav aria-label="Sık arananlar"><ul class="etiketler">{keywords.map((k) => <li><a href={u(k.href)}>{k.text}</a></li>)}</ul></nav>
+    <div class="telif">© {new Date().getFullYear()} {site.name} ({site.altName})</div>
+  </div>
+  <div class="imza"><p><a href="https://webportalfaaliyetleri.com" target="_blank" rel="noopener">Mikail Ağaç — Web Portal Faaliyetleri (webportalfaaliyetleri.com)</a></p></div>
+</footer>

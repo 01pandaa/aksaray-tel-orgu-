@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import DistrictTile from '../../components/DistrictTile.astro';
+import QuoteForm from '../../components/QuoteForm.astro';
+import MapCard from '../../components/MapCard.astro';
+import { districts } from '../../data/districts';
+import { scene } from '../../lib/images';
+import { crumbs } from '../../lib/schema';
+import { site } from '../../config/site';
+const c = [{ name: 'Ana Sayfa', path: '/' }, { name: 'Bölgeler', path: '/bolgeler/' }];
+const img = scene('guzelyurt', 'dikenli-tel', 'Dikenli tel');
+---
+<Base title="Aksaray İlçelerinde Tel Örgü ve Çit Montajı" description="Aksaray Merkez, OSB, Ortaköy, Eskil, Sultanhanı, Gülağaç, Güzelyurt, Sarıyahşi ve Ağaçören’de tel örgü montajı. İlçenizin zeminine uygun çiti seçin." path="/bolgeler/" image={img.src} schema={[crumbs(c)]}>
+  <Hero title="Aksaray’ın bütün ilçelerinde tel örgü" text="Her ilçenin toprağı, rüzgarı ve ihtiyacı farklı. İlçenizi seçin, oraya uygun çiti ve dikkat edilecekleri görün." img={img} crumbs={c} />
+  <section class="bolum"><div class="kap"><h2 style="margin-bottom:2rem">İlçenizi seçin</h2><div class="ilceler">{districts.map((d) => <DistrictTile d={d} />)}</div>
+  <p style="margin-top:2rem">Çevre illerden de iş alıyoruz: {site.nearbyProvinces.join(', ')}.</p></div></section>
+  <QuoteForm />
+  <MapCard />
+</Base>

@@ -1,0 +1,20 @@
+---
+import type { Service } from '../data/services';
+import WaButton from './WaButton.astro';
+import { productImage, scene } from '../lib/images';
+import { u } from '../lib/url';
+interface Props { s: Service; wide?: boolean; place?: string; placeSlug?: string }
+const { s, wide, place, placeSlug } = Astro.props;
+const img = (s.product && productImage(s.product)) || scene(placeSlug ?? s.cover, s.slug, s.name);
+const href = placeSlug ? `/bolgeler/${placeSlug}/${s.slug}/` : `/hizmetler/${s.slug}/`;
+const small = img.srcset ? img.src.replace('.webp', '-800.webp') : img.src;
+---
+<article class:list={['urun', { genis: wide }]}>
+  <a class="gorsel" href={u(href)} tabindex="-1" aria-hidden="true"><img src={u(small)} alt={img.alt} width="800" height="435" loading="lazy" /></a>
+  <div class="ic">
+    <h3><a href={u(href)}>{place ? `${place} ${s.name}` : s.name}</a></h3>
+    <p>{s.short}</p>
+    <p class="olcu">{s.specLine}</p>
+    <WaButton label="Ölçü Gönder" service={s.name} place={place} spoken={`${s.name} için WhatsApp'tan ölçü gönder`} />
+  </div>
+</article>

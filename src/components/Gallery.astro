@@ -1,0 +1,12 @@
+---
+import type { Img } from '../lib/images';
+import { u } from '../lib/url';
+interface Props { title: string; images: Img[] }
+const { title, images } = Astro.props;
+---
+<section class="bolum">
+  <div class="kap">
+    <div class="bas"><h2>{title}</h2></div>
+    <ul class="galeri">{images.map((i) => <li><figure><img src={u(i.srcset ? i.src.replace('.webp', '-800.webp') : i.src)} alt={i.alt} width="800" height="500" loading="lazy" /><figcaption>{i.alt}</figcaption></figure></li>)}</ul>
+  </div>
+</section>
