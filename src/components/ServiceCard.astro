@@ -5,7 +5,9 @@ import { productImage, scene, servicePhoto } from '../lib/images';
 import { u } from '../lib/url';
 interface Props { s: Service; wide?: boolean; place?: string; placeSlug?: string }
 const { s, wide, place, placeSlug } = Astro.props;
-const img = (s.product && productImage(s.product)) || servicePhoto(s.slug) || scene(placeSlug ?? s.cover, s.slug, s.name);
+// Beton direk ve dikenli telde ürün yakın çekimi daha açıklayıcı; diğerlerinde gerçekçi kapak öncelikli
+const closeUp = ['beton-direk', 'dikenli-tel'].includes(s.slug);
+const img = (!closeUp && servicePhoto(s.slug)) || (s.product && productImage(s.product)) || servicePhoto(s.slug) || scene(placeSlug ?? s.cover, s.slug, s.name);
 const href = placeSlug ? `/bolgeler/${placeSlug}/${s.slug}/` : `/hizmetler/${s.slug}/`;
 const small = img.srcset ? img.src.replace('.webp', '-800.webp') : img.src;
 ---
