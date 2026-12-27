@@ -44,6 +44,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [business(), ...sche
         document.head.appendChild(s);
       }
     </script>}
+    {site.adsTakip.siteKey && <script is:inline async src={site.adsTakip.src} data-site-key={site.adsTakip.siteKey} data-api={site.adsTakip.api}></script>}
   </head>
   <body>
     <a class="atla" href="#icerik">İçeriğe geç</a>

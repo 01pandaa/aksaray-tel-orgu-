@@ -24,6 +24,12 @@ export const site = {
   /** Eski sitedeki Google Tag Manager kabı. Yalnızca gtmHost üzerinde yüklenir; kapatmak için '' yapın. */
   gtmId: 'GTM-P9D8279W',
   gtmHost: 'aksaraytelorgu.com',
+  /** Ads Takip (webportalfaaliyetleri.com) tıklama takibi. Kapatmak için siteKey'i '' yapın. */
+  adsTakip: {
+    src: 'https://www.webportalfaaliyetleri.com/ads-takip/tracker.js',
+    siteKey: 'fe949110438562ceb8303b57',
+    api: 'https://uabeahpwhlujxzrsfgfq.supabase.co/functions/v1/ads-takip',
+  },
   metrics: [
     { value: '500+', label: 'tamamlanan proje' },
     { value: '20+', label: 'yıl deneyim' },
